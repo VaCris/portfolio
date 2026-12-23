@@ -9,7 +9,7 @@ export const navLinks = [
 export const profile = {
   name: "Bryan Alexander Vidal Crispin",
   shortName: "Bryan Vidal",
-  role: "Full Stack Developer Jr.",
+  role: "Full Stack Developer",
   location: "Lima, Perú",
   email: "bryan.vidal@studios-tkoh.online",
   github: "https://github.com/VaCris",
@@ -60,21 +60,21 @@ export const experiences = [
       "Desarrollo de funcionalidades backend para una plataforma de gestión de licencias y suscripciones utilizando NestJS, APIs REST y WebSockets. Integración de servicios externos, autenticación de usuarios y validación de acceso para aplicaciones web.",
   },
   {
-    title: "Desarrollador Full Stack Jr.",
+    title: "Desarrollador Full Stack",
     company: "Lubricantes Claudia",
     period: "Agosto 2025 - Diciembre 2025",
     description:
       "Desarrollo de interfaces web y componentes reutilizables, junto con servicios backend utilizando Java, Spring Boot y Spring WebFlux. Integración entre frontend y backend mediante APIs REST para la implementación de funcionalidades del sistema.",
   },
   {
-    title: "Desarrollador de Software Jr.",
+    title: "Desarrollador de Software",
     company: "JHARDSYSTEX",
     period: "Febrero 2025 - Junio 2025",
     description:
       "Desarrollo del frontend y diseño de la base de datos relacional para una aplicación web de gestión de tickets. Realización de pruebas funcionales para garantizar el correcto funcionamiento de los procesos clave del sistema.",
   },
   {
-    title: "Desarrollador Web Jr.",
+    title: "Desarrollador Web",
     company: "SERVISERC",
     period: "Julio 2024 - Diciembre 2024",
     description:
@@ -88,6 +88,13 @@ export const education = [
 ];
 
 export const projects = [
+  {
+    name: "YECTO", status: "completed",
+    description: "Landing page informativa de YECTO, software de gestión empresarial en Perú enfocado en ventas, facturación electrónica, inventario, clientes, rutas, sucursales y operación offline con sincronización posterior.",
+    stack: "Angular, TypeScript, CSS, Cloudflare Pages",
+    image: "/yecto.webp", imageAlt: "Captura del proyecto YECTO",
+    liveUrl: "https://yecto-landing-dev.pages.dev/", repositoryUrl: "",
+  },
   {
     name: "MotorDesk",
     description: "Colaboré en MotorDesk, una aplicación de gestión de flotas y facturación electrónica. Trabajé sobre código existente en React, TypeScript, Redux Toolkit, Redux Saga y Dexie, aportando en mejoras de interfaz, gestión de estados y sincronización offline. Esta experiencia en un proyecto de mayor escala me permitió crecer leyendo código ajeno, resolviendo problemas concretos y aprendiendo a trabajar en equipo.",
@@ -131,7 +138,7 @@ export const projects = [
     liveUrl: "https://splay.evaluate.codes", repositoryUrl: "",
   },
   {
-    name: "Ataraxia Timer", status: "testing",
+    name: "Ataraxia Timer", status: "completed",
     description: "Aplicación de productividad desarrollada desde cero. Temporizador Pomodoro, tareas y etiquetas. Parte del ecosistema Axia de Studios TKOH.",
     stack: "React, APIs REST, Productividad",
     image: "/Ataraxia-desktop.webp", imageAlt: "Captura del proyecto Ataraxia Timer",
@@ -145,21 +152,21 @@ export const projects = [
     liveUrl: "https://vacris.github.io/telegram-web-capture/", repositoryUrl: "https://github.com/VaCris/telegram-web-capture",
   },
   {
-    name: "PrestaApp Mobile", status: "in-progress",
+    name: "PrestaApp Mobile", status: "completed",
     description: "Colaboración en app móvil de gestión de préstamos. Contribuciones en UI/UX (Bento Grid, animaciones de resorte, diseño Yape-style), seguridad (PBKDF2, bloqueo por intentos, protección de pantalla), backend (CI/CD, tests unitarios, paginación, generación de PDF en background), y refactorización de código.",
     stack: "Flutter, Dart, Riverpod, GoRouter, SQLCipher, PBKDF2",
     image: "/Prest-App-Doc.webp", imageAlt: "Captura de la aplicación PrestaApp Mobile",
     liveUrl: "https://prestapp.studios-tkoh.online/", repositoryUrl: "",
   },
   {
-    name: "Reservation API", status: "in-progress",
+    name: "Reservation API", status: "completed",
     description: "API REST empresarial para gestión de reservas con autenticación JWT RS256, detección de conflictos vía Strategy Pattern, colas asíncronas con Messenger y notificaciones en tiempo real con Mercure.",
     stack: "Symfony 7.3, PHP 8.2, MySQL (Doctrine), Mercure Hub, JWT",
     image: "/reservation-api.webp", imageAlt: "Vista conceptual del proyecto Reservation API",
-    liveUrl: "", repositoryUrl: "https://github.com/VaCris/reservation-api",
+    liveUrl: "", repositoryUrl: "",
   },
   {
-    name: "Aputrak", status: "testing",
+    name: "Aputrak", status: "completed",
     description: "Rediseño de interfaz e integración con API para aplicación de gestión de horarios y actividades. Componentes reutilizables y UX optimizada. Parte del ecosistema Axia de Studios TKOH.",
     stack: "React, Tailwind CSS, Gestión de Horarios",
     image: "/Aputrak.webp", imageAlt: "Captura del proyecto Aputrak Schedule Manager",
