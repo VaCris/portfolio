@@ -1,10 +1,14 @@
 "use client";
 
+import type { Locale } from "@/i18n/locale";
+import { getPortfolio } from "@/i18n/portfolio";
+import { messages } from "@/i18n/messages";
 import { useState } from "react";
 import { FadeIn } from "@/components/animations/FadeIn";
-import { profile } from "@/data/portfolio";
 
-export function CTASection() {
+export function CTASection({ locale = "es" }: { locale?: Locale }) {
+  const { profile } = getPortfolio(locale);
+  const t = messages[locale];
   const [formData, setFormData] = useState({ name: "", email: "", message: "" });
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
   const [copied, setCopied] = useState(false);
@@ -49,7 +53,7 @@ export function CTASection() {
       } else {
         setStatus("error");
       }
-    } catch (error) {
+    } catch {
       setStatus("error");
     }
   };
@@ -63,13 +67,13 @@ export function CTASection() {
           <div className="lg:col-span-5 flex flex-col justify-between">
             <FadeIn y={20}>
               <p className="text-xs font-mono tracking-widest text-zinc-600 uppercase mb-8">
-                contacto
+                {t.contact}
               </p>
               <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-8 tracking-tighter">
-                ¿Hablamos?
+                {t.letsTalk}
               </h2>
               <p className="text-zinc-400 text-base md:text-lg font-light mb-12 leading-relaxed">
-                Abierto a nuevos proyectos y colaboraciones. Escríbeme y vemos cómo encajo.
+                {t.contactIntro}
               </p>
 
               <div className="flex flex-col gap-6">
@@ -92,12 +96,12 @@ export function CTASection() {
                       <rect width="20" height="16" x="2" y="4" rx="2" />
                       <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
                     </svg>
-                    {copied ? "¡Copiado!" : "Email"}
+                    {copied ? t.copied : "Email"}
                   </button>
                 </div>
 
                 <div>
-                  <p className="text-xs font-mono text-zinc-600 uppercase tracking-widest mb-2">Redes sociales</p>
+                  <p className="text-xs font-mono text-zinc-600 uppercase tracking-widest mb-2">{t.social}</p>
                   <div className="flex gap-6">
                     <a
                       href={profile.github}
@@ -128,7 +132,7 @@ export function CTASection() {
               <form onSubmit={handleSubmit} className="space-y-6 relative z-10">
                 <div>
                   <label htmlFor="name" className="block text-xs font-mono uppercase tracking-wider text-zinc-500 mb-2">
-                    Nombre
+                    {t.name}
                   </label>
                   <input
                     type="text"
@@ -138,14 +142,14 @@ export function CTASection() {
                     onChange={handleChange}
                     required
                     autoComplete="name"
-placeholder="Tu nombre"
+placeholder={t.namePlaceholder}
                      className="w-full bg-[#161616]/60 border border-zinc-800 rounded-lg px-4 py-3 text-sm text-foreground placeholder-zinc-700 outline-none transition-all duration-300 focus:border-zinc-700 focus:bg-[#161616]"
                   />
                 </div>
 
                 <div>
                   <label htmlFor="email" className="block text-xs font-mono uppercase tracking-wider text-zinc-500 mb-2">
-                    Correo Electrónico
+                    {t.email}
                   </label>
                   <input
                     type="email"
@@ -155,14 +159,14 @@ placeholder="Tu nombre"
                     onChange={handleChange}
                     required
                     autoComplete="email"
-placeholder="ejemplo@email.com"
+placeholder={t.emailPlaceholder}
                      className="w-full bg-[#161616]/60 border border-zinc-800 rounded-lg px-4 py-3 text-sm text-foreground placeholder-zinc-700 outline-none transition-all duration-300 focus:border-zinc-700 focus:bg-[#161616]"
                   />
                 </div>
 
                 <div>
                   <label htmlFor="message" className="block text-xs font-mono uppercase tracking-wider text-zinc-500 mb-2">
-                    Mensaje
+                    {t.message}
                   </label>
                   <textarea
                     id="message"
@@ -171,7 +175,7 @@ placeholder="ejemplo@email.com"
                     onChange={handleChange}
                     required
                     rows={5}
-                    placeholder="Escribe tu mensaje aquí..."
+                    placeholder={t.messagePlaceholder}
                     className="w-full bg-[#161616]/60 border border-zinc-800 rounded-lg px-4 py-3 text-sm text-foreground placeholder-zinc-700 outline-none resize-none transition-all duration-300 focus:border-zinc-700 focus:bg-[#161616]"
                   />
                 </div>
@@ -181,13 +185,13 @@ placeholder="ejemplo@email.com"
                   disabled={status === "submitting"}
                     className="w-full rounded-lg bg-foreground text-black py-4 text-xs font-bold uppercase tracking-widest transition-all duration-300 hover:bg-black hover:text-foreground border border-foreground hover:border-zinc-800 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
                 >
-                  {status === "submitting" ? "Enviando..." : "Enviar Mensaje"}
+                  {status === "submitting" ? t.sending : t.send}
                 </button>
 
                 {status === "success" && (
                   <FadeIn y={10}>
                     <div className="bg-emerald-950/20 border border-emerald-900/50 rounded-lg p-4 text-emerald-400 text-sm text-center">
-                      ¡Mensaje enviado con éxito! Me pondré en contacto contigo pronto.
+                      {t.success}
                     </div>
                   </FadeIn>
                 )}
@@ -195,7 +199,7 @@ placeholder="ejemplo@email.com"
                 {status === "error" && (
                   <FadeIn y={10}>
                     <div className="bg-rose-950/20 border border-rose-900/50 rounded-lg p-4 text-rose-400 text-sm text-center">
-                      Hubo un error al enviar el mensaje. Por favor, inténtalo de nuevo o envíame un email directamente.
+                      {t.failure}
                     </div>
                   </FadeIn>
                 )}
@@ -208,7 +212,7 @@ placeholder="ejemplo@email.com"
 
       <div className="max-w-6xl mx-auto px-6 mt-32 pt-8 border-t border-zinc-900/50 flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left">
         <p className="text-[10px] md:text-xs font-mono text-zinc-600 text-center">
-          © {new Date().getFullYear()} {profile.name}. Todos los derechos reservados.
+          © {new Date().getFullYear()} {profile.name}. {t.rights}
         </p>
       </div>
     </section>

@@ -1,17 +1,21 @@
 "use client";
 
+import type { Locale } from "@/i18n/locale";
+import { getPortfolio } from "@/i18n/portfolio";
+import { messages } from "@/i18n/messages";
 import { FadeIn } from "@/components/animations/FadeIn";
 import { Magnet } from "@/components/animations/Magnet";
-import { profile, navLinks } from "@/data/portfolio";
 import Image from "next/image";
 
-export function HeroSection() {
+export function HeroSection({ locale = "es" }: { locale?: Locale }) {
+  const { profile, navLinks } = getPortfolio(locale);
+  const t = messages[locale];
   return (
     <section id="inicio" className="relative flex min-h-[100svh] flex-col overflow-x-hidden bg-background selection:bg-zinc-800 selection:text-white isolate overscroll-x-none">
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_center,rgba(255,255,255,0.04),transparent_50%)] pointer-events-none" />
       <div className="relative z-20 px-6 pt-8 md:px-12 md:pt-12">
         <FadeIn y={-20}>
-          <nav aria-label="Navegación principal" className="flex items-center justify-between gap-4 text-[0.65rem] md:text-xs font-mono uppercase tracking-[0.2em] text-zinc-500">
+          <nav aria-label={t.mainNav} className="flex items-center justify-between flex-wrap gap-x-3 gap-y-2 text-[0.65rem] md:text-xs font-mono uppercase tracking-[0.2em] text-zinc-500">
             {navLinks.map((link) => (
               <a key={link.href} href={link.href} className="transition-colors duration-300 hover:text-foreground">
                 {link.label}
@@ -27,7 +31,7 @@ export function HeroSection() {
             {profile.role}
           </p>
           <h1 className="text-center text-[clamp(4.5rem,12vw,14rem)] font-bold uppercase leading-[0.85] tracking-tighter text-foreground">
-            Hola, soy <br className="md:hidden" /> Vidal
+            {t.greeting} <br className="md:hidden" /> Vidal
           </h1>
           <p className="mx-auto mt-6 max-w-xl text-center text-sm font-light leading-relaxed text-zinc-400 md:text-base">
             React · TypeScript · Next.js
@@ -46,7 +50,7 @@ export function HeroSection() {
                   fill
                   priority
                   sizes="(max-width: 639px) 240px, (max-width: 767px) 280px, (max-width: 1023px) 360px, 400px"
-                  alt={`Foto de perfil de ${profile.name}`}
+                  alt={`${t.profilePhoto} ${profile.name}`}
                   className="object-cover transition-transform duration-500 group-hover:scale-105"
                   loading="eager"
                   decoding="async"
@@ -73,12 +77,12 @@ export function HeroSection() {
           <div className="flex flex-wrap justify-center gap-3 md:justify-end">
             <Magnet padding={20} strength={2}>
               <a href="#proyectos" className="rounded-full border border-zinc-700 px-5 py-3 text-xs font-mono uppercase tracking-[0.15em] text-foreground transition-colors hover:bg-foreground hover:text-background">
-                Ver proyectos
+                {t.viewProjects}
               </a>
             </Magnet>
             <Magnet padding={20} strength={2}>
               <a href="#contacto" className="rounded-full border border-zinc-800 px-5 py-3 text-xs font-mono uppercase tracking-[0.15em] text-zinc-400 transition-colors hover:border-zinc-600 hover:text-foreground">
-                Contactarme
+                {t.contactMe}
               </a>
             </Magnet>
           </div>

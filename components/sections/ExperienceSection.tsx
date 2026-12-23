@@ -1,6 +1,10 @@
-import { experiences } from "@/data/portfolio";
 
-export function ExperienceSection() {
+import type { Locale } from "@/i18n/locale";
+import { getPortfolio } from "@/i18n/portfolio";
+import { messages } from "@/i18n/messages";
+export function ExperienceSection({ locale = "es" }: { locale?: Locale }) {
+  const { experiences } = getPortfolio(locale);
+  const t = messages[locale];
   return (
     <section id="experiencia" className="w-full py-28 border-t border-zinc-900 bg-background">
       <div className="max-w-4xl mx-auto px-6">
@@ -9,7 +13,7 @@ export function ExperienceSection() {
 
         </p>
         <h2 className="text-3xl font-bold text-foreground mb-16 tracking-tight">
-          Experiencia Profesional
+          {t.experience}
         </h2>
 
         <div className="space-y-16">
@@ -32,7 +36,7 @@ export function ExperienceSection() {
                     {exp.title}
                   </h3>
                   <span className="text-sm font-medium text-zinc-500">
-                    en {exp.company}
+                    {t.at} {exp.company}
                   </span>
                 </div>
 

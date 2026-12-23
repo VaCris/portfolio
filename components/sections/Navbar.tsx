@@ -1,8 +1,10 @@
 "use client";
 
-import { navLinks, profile } from "@/data/portfolio";
 
-export function Navbar() {
+import type { Locale } from "@/i18n/locale";
+import { getPortfolio } from "@/i18n/portfolio";
+export function Navbar({ locale = "es" }: { locale?: Locale }) {
+  const { navLinks, profile } = getPortfolio(locale);
   return (
     <header className="fixed top-0 inset-x-0 z-50 border-b border-zinc-900 bg-background/80 backdrop-blur-md">
       <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
