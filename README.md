@@ -4,6 +4,6 @@ Portfolio personal de Bryan Vidal, desarrollador full stack enfocado en React, N
 
 Construido con Next.js, React, TypeScript y Tailwind CSS.
 
-Sitio: https://portfoliov4.vidalbryanalexander.workers.dev/
+Sitio: https://vacris.pages.dev/
 
 GitHub: https://github.com/VaCris
