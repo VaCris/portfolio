@@ -46,11 +46,6 @@ export function ProjectsSection() {
                   <h3 className="text-2xl font-semibold text-foreground mb-3 tracking-tight">
                     {project.name}
                   </h3>
-                  {project.status === 'in-progress' && (
-                    <p className="text-yellow-500 text-sm font-medium mb-2">
-                      Actualizando...
-                    </p>
-                  )}
                   <p className="text-zinc-400 text-sm leading-relaxed font-light mb-6 flex-grow">
                     {project.description}
                   </p>
@@ -66,28 +61,30 @@ export function ProjectsSection() {
                     ))}
                   </div>
 
-                  <div className="flex items-center gap-4 pt-4 border-t border-zinc-800/50">
-                    {project.liveUrl && (
-                      <a
-                        href={project.liveUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-sm font-medium text-foreground transition-colors hover:text-white"
-                      >
-                        Ver sitio ↗
-                      </a>
-                    )}
-                    {project.repositoryUrl && (
-                      <a
-                        href={project.repositoryUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-sm font-medium text-zinc-500 transition-colors hover:text-zinc-300"
-                      >
-                        Código ↗
-                      </a>
-                    )}
-                  </div>
+                  {(project.liveUrl || project.repositoryUrl) && (
+                    <div className="flex items-center gap-4 pt-4 border-t border-zinc-800/50">
+                      {project.liveUrl && (
+                        <a
+                          href={project.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-sm font-medium text-foreground transition-colors hover:text-white"
+                        >
+                          Ver sitio ↗
+                        </a>
+                      )}
+                      {project.repositoryUrl && (
+                        <a
+                          href={project.repositoryUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-sm font-medium text-zinc-500 transition-colors hover:text-zinc-300"
+                        >
+                          Código ↗
+                        </a>
+                      )}
+                    </div>
+                  )}
                 </div>
               </div>
             </FadeIn>
