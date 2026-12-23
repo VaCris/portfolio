@@ -10,6 +10,7 @@
     "opennext": "pnpm next:build && pnpm cf:build",
     "start": "next start",
     "lint": "eslint",
+    "test:i18n": "node --test tests/i18n.test.mjs",
     "deploy": "pnpm exec opennextjs-cloudflare deploy",
     "open:build": "pnpm build"
   },

@@ -1,10 +1,14 @@
 "use client";
 
+import type { Locale } from "@/i18n/locale";
+import { getPortfolio } from "@/i18n/portfolio";
+import { messages } from "@/i18n/messages";
 import { FadeIn } from "@/components/animations/FadeIn";
 import Image from "next/image";
-import { projects } from "@/data/portfolio";
 
-export function ProjectsSection() {
+export function ProjectsSection({ locale = "es" }: { locale?: Locale }) {
+  const { projects } = getPortfolio(locale);
+  const t = messages[locale];
   return (
     <section id="proyectos" className="w-full py-28 border-t border-zinc-900 bg-background">
       <div className="max-w-6xl mx-auto px-6">
@@ -13,7 +17,7 @@ export function ProjectsSection() {
 
           </p>
           <h2 className="text-3xl font-bold text-foreground mb-16 tracking-tight">
-            Proyectos
+            {t.projects}
           </h2>
         </FadeIn>
 
@@ -36,7 +40,7 @@ export function ProjectsSection() {
                   ) : (
                     <div className="flex h-full w-full items-center justify-center bg-zinc-900">
                       <span className="text-sm font-mono text-zinc-600 uppercase tracking-widest">
-                        API Backend
+                        {t.backendApi}
                       </span>
                     </div>
                   )}
@@ -70,7 +74,7 @@ export function ProjectsSection() {
                           rel="noopener noreferrer"
                           className="text-sm font-medium text-foreground transition-colors hover:text-white"
                         >
-                          Ver sitio ↗
+                          {t.viewSite}
                         </a>
                       )}
                       {project.repositoryUrl && (
@@ -80,7 +84,7 @@ export function ProjectsSection() {
                           rel="noopener noreferrer"
                           className="text-sm font-medium text-zinc-500 transition-colors hover:text-zinc-300"
                         >
-                          Código ↗
+                          {t.code}
                         </a>
                       )}
                     </div>

@@ -1,5 +1,7 @@
 "use client";
 
+import { messages } from "@/i18n/messages";
+import type { Locale } from "@/i18n/locale";
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 
@@ -19,7 +21,7 @@ const images = [
 const firstRow = images.slice(0, 4);
 const secondRow = images.slice(4);
 
-function MarqueeRow({ items, direction }: { items: string[]; direction: "left" | "right" }) {
+function MarqueeRow({ items, direction, alt }: { items: string[]; direction: "left" | "right"; alt: string }) {
   const ref = useRef<HTMLDivElement>(null);
   const [offset, setOffset] = useState(0);
 
@@ -52,7 +54,7 @@ function MarqueeRow({ items, direction }: { items: string[]; direction: "left" |
           <Image
             key={`${src}-${index}`}
             src={src}
-            alt="Proyecto visual"
+            alt={alt}
             width={360}
             height={220}
             sizes="210px"
@@ -68,12 +70,12 @@ function MarqueeRow({ items, direction }: { items: string[]; direction: "left" |
   );
 }
 
-export function MarqueeSection() {
+export function MarqueeSection({ locale = "es" }: { locale?: Locale }) {
   return (
     <section className="bg-background pt-14 pb-8 sm:pt-20 md:pt-24">
       <div className="flex flex-col gap-3">
-        <MarqueeRow items={firstRow} direction="right" />
-        <MarqueeRow items={secondRow} direction="left" />
+        <MarqueeRow items={firstRow} direction="right" alt={messages[locale].visualProject} />
+        <MarqueeRow items={secondRow} direction="left" alt={messages[locale].visualProject} />
       </div>
     </section>
   );

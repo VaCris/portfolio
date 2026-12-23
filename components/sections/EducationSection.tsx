@@ -1,11 +1,15 @@
-import { education } from "@/data/portfolio";
+import type { Locale } from "@/i18n/locale";
+import { getPortfolio } from "@/i18n/portfolio";
+import { messages } from "@/i18n/messages";
 import { SectionTitle } from "@/components/ui/SectionTitle";
 
-export function EducationSection() {
+export function EducationSection({ locale = "es" }: { locale?: Locale }) {
+  const { education } = getPortfolio(locale);
+  const t = messages[locale];
   return (
     <section className="mx-auto max-w-6xl px-6 py-28">
       <div className="grid gap-12 lg:grid-cols-[0.75fr_1.25fr] lg:items-start">
-        <SectionTitle eyebrow="Formación" title="Base académica y especialización." />
+        <SectionTitle eyebrow={t.education} title={t.academic} />
 
         <div className="space-y-8">
           {education.map((item) => (

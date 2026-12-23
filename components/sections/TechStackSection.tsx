@@ -1,16 +1,20 @@
 "use client";
 
+import type { Locale } from "@/i18n/locale";
+import { getPortfolio } from "@/i18n/portfolio";
+import { messages } from "@/i18n/messages";
 import { FadeIn } from "@/components/animations/FadeIn";
 import { TechIcon } from "@/components/ui/TechIcon"; // ¡Volvemos a traer tus iconos!
-import { techGroups } from "@/data/portfolio";
 
-export function TechStackSection() {
+export function TechStackSection({ locale = "es" }: { locale?: Locale }) {
+  const { techGroups } = getPortfolio(locale);
+  const t = messages[locale];
   return (
     <section id="tecnologias" className="w-full pb-28 bg-background">
       <div className="max-w-4xl mx-auto px-6">
         <FadeIn y={20}>
           <p className="text-xs font-mono tracking-widest text-zinc-600 uppercase mb-12">
-            stack tecnológico
+            {t.techStack}
           </p>
         </FadeIn>
 
