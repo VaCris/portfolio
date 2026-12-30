@@ -33,9 +33,9 @@ const englishProjects: Record<string, { name?: string; description: string; imag
     description: "Informational landing page for YECTO, a business management platform in Peru covering sales, electronic invoicing, inventory, customers, routes, branches and offline operation with later synchronization.",
     imageAlt: "Screenshot of the YECTO project",
   },
-  MotorDesk: {
-    description: "Contributed to MotorDesk, a fleet management and electronic invoicing application. Worked with an existing React, TypeScript, Redux Toolkit, Redux Saga and Dexie codebase to improve the interface, state management and offline synchronization. Working on a larger project helped me grow through reading existing code, solving practical problems and collaborating with a team.",
-    imageAlt: "Screenshot of the MotorDesk project",
+  "YECTO App": {
+    description: "Contributed to the YECTO web application, a business management and electronic invoicing platform. Worked with an existing React, TypeScript, Redux Toolkit, Redux Saga and Dexie codebase to improve the interface, state management and offline synchronization. Working on a larger project helped me grow through reading existing code, solving practical problems and collaborating with a team.",
+    imageAlt: "Screenshot of the YECTO App login screen",
   },
   Docivo: {
     description: "Fast, private and distraction-free PDF tools focused on simplicity and performance.",

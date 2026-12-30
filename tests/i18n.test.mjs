@@ -58,7 +58,7 @@ test("both versions include complete static content and locale-aware SEO", () =>
       assert.ok(html.includes(`id="${id}"`), `missing anchor ${id}`);
       assert.ok(html.includes(`href="#${id}"`), `missing link ${id}`);
     }
-    for (const name of ["YECTO", "MotorDesk", "Docivo", "Serviserc", "SPlay GO", "Ataraxia Timer", "Aputrak"]) assert.ok(html.includes(name));
+    for (const name of ["YECTO", "YECTO App", "Docivo", "Serviserc", "SPlay GO", "Ataraxia Timer", "Aputrak"]) assert.ok(html.includes(name));
   }
   assert.ok(english.includes("Freelance Web Developer"));
   assert.ok(english.includes("REST API for managing reservations"));

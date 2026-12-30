@@ -6,16 +6,17 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 
 const images = [
+  "/yecto.webp",
+  "/yecto_login.webp",
   "/serviserc.webp",
   "/proyecto-studios-tkoh.webp",
-  "/Motordesk-Login.webp",
-  "/splaygo.webp",
-  "/Docivo.webp",
-  "/Ataraxia-desktop.webp",
-  "/TG-Downloader.webp",
   "/Prest-App-Doc.webp",
-  "/reservation-api.webp",
+  "/Ataraxia-desktop.webp",
   "/Aputrak.webp",
+  "/Docivo.webp",
+  "/splaygo.webp",
+  "/TG-Downloader.webp",
+  "/reservation-api.webp",
 ];
 
 const firstRow = images.slice(0, 4);
